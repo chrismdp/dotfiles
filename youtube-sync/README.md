@@ -59,11 +59,11 @@ Each new video also goes to See It Done as an item: the title, channel and link,
 then the transcript, cut at 99,000 characters. The item id comes from the video
 id, so a resend is answered `409 id_taken` and counts as delivered. A video that
 fails to send stays unseen and is sent again next run. The script reads the See
-It Done token from the login Keychain. Add it once in your own terminal; it asks
-for the token, so it never lands in shell history:
+It Done token from `~/youtube-sync/see-it-done-token`, readable only by you. It
+is the server's capture token, copied once in your own terminal without showing it:
 
 ```sh
-security add-generic-password -a "$USER" -s see-it-done-youtube-sync -T /usr/bin/security -w
+(umask 077; ssh vps 'source ~/.secret_env >/dev/null 2>&1; printf %s "$SEEITDONE_VPS_TOKEN"' > ~/youtube-sync/see-it-done-token)
 ```
 
 For a fresh installation, create the output link:

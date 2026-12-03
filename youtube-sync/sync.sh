@@ -268,10 +268,9 @@ begin
   # Each video also becomes a See It Done item. A video that fails to send stays
   # unseen, so the next run sends it again under the same item id.
   unless items.empty?
-    token, = Open3.capture2('/usr/bin/security', 'find-generic-password', '-s', 'see-it-done-youtube-sync', '-w',
-                            err: File::NULL)
-    token = token.strip
-    log('ERROR See It Done token missing from the Keychain; videos remain unseen for retry') if token.empty?
+    token_path = File.join(BASE, 'see-it-done-token')
+    token = File.exist?(token_path) ? File.read(token_path).strip : ''
+    log("ERROR See It Done token missing from #{token_path}; videos remain unseen for retry") if token.empty?
     items.each do |id|
       begin
         raise 'no token' if token.empty?
