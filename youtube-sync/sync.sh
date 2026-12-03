@@ -131,7 +131,7 @@ end
 # 409 id_taken means an earlier run already delivered this video.
 def seeitdone_delivered?(status, body)
   return true if (200..299).cover?(status)
-  status == 409 && (JSON.parse(body)['code'] == 'id_taken' rescue false)
+  status == 409 && (JSON.parse(body).values_at('code', 'error').include?('id_taken') rescue false)
 end
 
 def send_to_seeitdone(id, token)
@@ -163,7 +163,8 @@ if ARGV.include?('--self-test')
   raise none unless none.end_with?("\n\nNo English captions, so there is no transcript.\n")
   godel = seeitdone_item('_UjsTgu0-VA', file.sub('How to Code', 'Gödel').b)['content'] # As read with no UTF-8 locale.
   raise godel unless godel.start_with?("YouTube video I watched: Gödel\n")
-  raise 'Delivered' unless seeitdone_delivered?(201, '') && seeitdone_delivered?(409, '{"error":"conflict","code":"id_taken"}')
+  raise 'Delivered' unless seeitdone_delivered?(201, '') && seeitdone_delivered?(409, '{"error":"conflict","code":"id_taken"}') &&
+                            seeitdone_delivered?(409, '{"error":"id_taken","message":"A record already has that id. Make a new one."}')
   raise 'Refused' if seeitdone_delivered?(409, '{"code":"other"}') || seeitdone_delivered?(401, '') || seeitdone_delivered?(500, '')
   puts 'PASS: VTT tags, entities, rolling overlap and minute markers; See It Done items'
   exit
