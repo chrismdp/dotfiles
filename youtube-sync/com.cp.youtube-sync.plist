@@ -5,7 +5,7 @@
   <key>Label</key>
   <string>com.cp.youtube-sync</string>
   <key>ProgramArguments</key>
-  <array><string>/Users/cp/youtube-sync/sync.sh</string></array>
+  <array><string>/Users/cp/youtube-sync/YouTubeSync.app/Contents/MacOS/YouTubeSync</string></array>
   <key>StartInterval</key>
   <integer>3600</integer>
   <key>ProcessType</key>

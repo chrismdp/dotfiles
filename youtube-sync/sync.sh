@@ -17,9 +17,19 @@ require 'open3'
 require 'timeout'
 require 'tmpdir'
 require 'cgi'
+require 'fileutils'
 
 BASE = File.expand_path('~/youtube-sync')
-BROWSERS = ['chrome:Profile 2', 'chrome:Profile 5'] # Personal and chrismdp.
+CHROME = File.expand_path('~/Library/Application Support/Google/Chrome')
+# yt-dlp takes the newest file named Cookies anywhere under a profile, and
+# Chrome's Gemini panel keeps its own Cookies file inside the profile. So give
+# yt-dlp a folder holding only a link to the profile's real Cookies file.
+BROWSERS = ['Profile 2', 'Profile 5'].map do |profile| # Personal and chrismdp.
+  dir = File.join(BASE, 'cookies', profile)
+  FileUtils.mkdir_p(dir)
+  FileUtils.ln_sf(File.join(CHROME, profile, 'Cookies'), File.join(dir, 'Cookies'))
+  "chrome:#{dir}"
+end
 # Useful short videos can be explicitly retained despite the duration filter.
 SHORT_EXCEPTIONS = Set.new(['en0GuyhieQk']) # Claude Dashboards and Claude Motion.
 REMOTE = 'vps:vault/youtube-transcripts/'
@@ -121,7 +131,7 @@ begin
     history.lines.map { |line| line.chomp.split("\t", 3) + [browser] }
   end.uniq { |row| row.first }
   rows.each do |id, title, _channel, browser|
-    ytdlp = YTDLP + ['--cookies-from-browser', browser]
+    ytdlp = YTDLP # Public videos need no login, and logged-in fetches hang.
     raise "Unexpected history id: #{id.inspect}" unless id && id.match?(/\A[A-Za-z0-9_-]{11}\z/)
     output_path = File.join(BASE, 'out', "#{id}.md")
     if seen.include?(id) && !(SHORT_EXCEPTIONS.include?(id) && !File.exist?(output_path))

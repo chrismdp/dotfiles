@@ -36,6 +36,25 @@ ln -sfn "$PWD/youtube-sync/sync.sh" ~/youtube-sync/sync.sh
 ln -sfn "$PWD/youtube-sync/com.cp.youtube-sync.plist" ~/youtube-sync/com.cp.youtube-sync.plist
 ```
 
+Build the launcher app. launchd runs it, and it runs `sync.sh` as its child,
+so macOS treats every run as YouTubeSync.app's:
+
+```sh
+youtube-sync/build-app.sh
+```
+
+Chrome's profile folder needs Full Disk Access. Give it to this app only, not
+to `/bin/bash`: System Settings → Privacy & Security → Full Disk Access → +,
+press Cmd+Shift+G and choose `~/youtube-sync/YouTubeSync.app`. The app is signed
+without a developer certificate, so a rebuild changes its signature: after each
+rebuild, remove the app from that list and add it again. A macOS update can also
+reset the grant. The symptom is "could not find chrome cookies database" in the
+log, even though the profile exists.
+
+The history comes from the YouTube account, so it includes videos watched on
+the TV or phone. That needs a current YouTube login in each profile: if the log
+says the cookies "are no longer valid", open YouTube in that Chrome profile.
+
 For a fresh installation, create the output link:
 
 ```sh
