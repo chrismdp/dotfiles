@@ -55,6 +55,17 @@ The history comes from the YouTube account, so it includes videos watched on
 the TV or phone. That needs a current YouTube login in each profile: if the log
 says the cookies "are no longer valid", open YouTube in that Chrome profile.
 
+Each new video also goes to See It Done as an item: the title, channel and link,
+then the transcript, cut at 99,000 characters. The item id comes from the video
+id, so a resend is answered `409 id_taken` and counts as delivered. A video that
+fails to send stays unseen and is sent again next run. The script reads the See
+It Done token from the login Keychain. Add it once in your own terminal; it asks
+for the token, so it never lands in shell history:
+
+```sh
+security add-generic-password -a "$USER" -s see-it-done-youtube-sync -T /usr/bin/security -w
+```
+
 For a fresh installation, create the output link:
 
 ```sh
