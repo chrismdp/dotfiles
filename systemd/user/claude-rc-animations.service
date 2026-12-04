@@ -1,0 +1,19 @@
+[Unit]
+Description=Claude Remote Control for ~/code/animations
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/home/cp/code/animations
+Environment=PATH=/home/cp/.local/bin:/home/cp/go/bin:/usr/local/bin:/usr/bin:/bin
+Environment=TZ=Europe/London
+ExecStart=/bin/bash -c "[ -f $HOME/.secret_env ] && . $HOME/.secret_env; exec claude remote-control"
+Restart=always
+RestartSec=10
+KillMode=mixed
+StandardOutput=null
+StandardError=journal
+
+[Install]
+WantedBy=default.target
