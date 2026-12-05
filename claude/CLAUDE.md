@@ -40,6 +40,10 @@ How Chris wants software built, on every codebase. `/engineering` holds the rati
 - When a bug comes from a wrong or missing argument to a shared API, grep every call to that API and fix them all in the same PR.
 - Delegate by default: the coordinator's own usage is the scarce budget. Any bounded coding, investigation or evaluation task a cheaper worker can do goes to one, in its own worktree, following `/delegate`, which owns the choice of worker model. The main channel is for orchestration only: the brief, the dispatch, the diff review, the affected gate, real model and browser checks, the merge and the release. Do the work yourself only for a UX call built interactively with Chris, a change smaller than its brief (one line, one value, one status flip), or a fix inside a review you are already doing; three files by hand is a worker's job. Name the worker for each piece in the report.
 
+## Second brain
+
+- See It Done is Chris's second brain. Tasks, projects, reminders, notes, captured thoughts and file updates go to See It Done (the See It Done connector, also called Cetana) unless he names another place. Read it before answering "what's on", "what do I need to do" or anything about a project's state. The vault's own project, capture and inbox routes do not apply.
+
 ## Output and delivery
 
 - Present output Chris must act on inline when interactive, or by Telegram when not. Archive files to Claude Remote. Never save only to `tmp/`.
